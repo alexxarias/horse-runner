@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icon Generator</title>
+</head>
+<body>
+    <h1>Horse Runner Icon Generator</h1>
+    <p>This page generates the PWA icons. Open browser dev tools and save the generated images.</p>
+
+    <canvas id="icon32" width="32" height="32" style="border: 1px solid #ccc; margin: 10px;"></canvas>
+    <canvas id="icon192" width="192" height="192" style="border: 1px solid #ccc; margin: 10px;"></canvas>
+    <canvas id="icon512" width="512" height="512" style="border: 1px solid #ccc; margin: 10px;"></canvas>
+
+    <script>
+        function generateIcon(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+
+            // Background
+            const gradient = ctx.createLinearGradient(0, 0, 0, size);
+            gradient.addColorStop(0, '#87CEEB');
+            gradient.addColorStop(1, '#98FB98');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+
+            // Horse silhouette
+            const scale = size / 32;
+            ctx.fillStyle = '#FFFFFF';
+            ctx.strokeStyle = '#8B4513';
+            ctx.lineWidth = scale;
+
+            // Simple horse shape
+            ctx.beginPath();
+            // Body
+            ctx.rect(6 * scale, 16 * scale, 16 * scale, 10 * scale);
+            // Head
+            ctx.rect(20 * scale, 12 * scale, 8 * scale, 8 * scale);
+            // Legs
+            ctx.rect(8 * scale, 24 * scale, 2 * scale, 6 * scale);
+            ctx.rect(12 * scale, 24 * scale, 2 * scale, 6 * scale);
+            ctx.rect(16 * scale, 24 * scale, 2 * scale, 6 * scale);
+            ctx.rect(20 * scale, 24 * scale, 2 * scale, 6 * scale);
+            ctx.fill();
+            ctx.stroke();
+
+            // Horse mane
+            ctx.fillStyle = '#D2691E';
+            ctx.fillRect(14 * scale, 10 * scale, 4 * scale, 6 * scale);
+
+            return canvas.toDataURL('image/png');
+        }
+
+        // Generate icons
+        const icon32Data = generateIcon('icon32', 32);
+        const icon192Data = generateIcon('icon192', 192);
+        const icon512Data = generateIcon('icon512', 512);
+
+        // Create download links
+        function createDownloadLink(dataUrl, filename) {
+            const link = document.createElement('a');
+            link.href = dataUrl;
+            link.download = filename;
+            link.textContent = `Download ${filename}`;
+            link.style.display = 'block';
+            link.style.margin = '10px 0';
+            document.body.appendChild(link);
+        }
+
+        createDownloadLink(icon32Data, 'icon-32.png');
+        createDownloadLink(icon192Data, 'icon-192.png');
+        createDownloadLink(icon512Data, 'icon-512.png');
+
+        console.log('Icons generated! You can download them using the links above or save the canvas elements directly.');
+    </script>
+</body>
+</html>

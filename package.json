@@ -1,0 +1,18 @@
+{
+  "name": "horse-runner",
+  "version": "1.0.0",
+  "description": "Horse Runner - Endless runner game with Queensie and Elsa",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve . -l 3000",
+    "start": "npx serve . -l 3000",
+    "build": "echo 'No build process needed for static HTML game'",
+    "preview": "npx serve . -l 3000"
+  },
+  "keywords": ["game", "runner", "html5", "pwa", "horse"],
+  "author": "Brainvolt",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.0.0"
+  }
+}
